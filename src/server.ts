@@ -1,6 +1,7 @@
 import { Server } from 'http';
 import app from './app';
 import config from './config';
+import { initializeFirebase } from './infra/firebase';
 
 async function bootstrap() {
   let server: Server;
@@ -9,6 +10,7 @@ async function bootstrap() {
     server = app.listen(config.port, async () => {
       // logger.info(`Server running on port ${config.port}`);
       console.log(`Server running on port ${config.port}`);
+      initializeFirebase();
     });
   } catch (error) {
     console.log(error);
